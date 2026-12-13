@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mindless — IEEE Project Report</title>
+<style>
+  :root { --ink:#111; --muted:#3d3d3d; --rule:#8a8a8a; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#e8e8e8; color:var(--ink); }
+  body { font-family:"Times New Roman", Times, "Liberation Serif", serif; }
+
+  .page {
+    width: 8.27in;
+    min-height: 11.69in;
+    margin: 24px auto;
+    background: #fff;
+    padding: 0.75in 0.7in;
+    box-shadow: 0 10px 34px rgba(0,0,0,.18);
+  }
+
+  /* ---------- Cover page ---------- */
+  .cover { height: 10.10in; display:flex; flex-direction:column; align-items:center; text-align:center; break-after: page; }
+  .cover-top { font-size: 16pt; font-weight: bold; letter-spacing: .4px; text-transform: uppercase; margin-top: 6pt; }
+  .cover-dept { font-size: 12pt; margin-top: 4pt; }
+  .cover-rule { width: 100%; border-top: 1.6pt solid #111; border-bottom: .6pt solid #111; height: 3pt; margin: 14pt 0 18pt; }
+  .cover-kicker { font-size: 10.5pt; letter-spacing: 4px; text-transform: uppercase; color:#333; }
+  .cover-title { font-size: 25pt; line-height: 1.14; font-weight: bold; margin: 14pt 0 10pt; max-width: 6.4in; }
+  .cover-sub { font-size: 12.5pt; font-style: italic; color:#333; max-width: 5.9in; line-height:1.35; }
+  .cover-meta { font-size: 11pt; margin-top: 20pt; max-width: 5.7in; line-height:1.4; }
+  .cover-table { margin: 14pt auto 0; width: 5.9in; border-collapse: collapse; font-size: 10.5pt; }
+  .cover-table th { text-align:left; font-size:10pt; text-transform:uppercase; letter-spacing:.6px; border-bottom:1pt solid #111; padding:5pt 6pt; }
+  .cover-table td { padding: 4.5pt 6pt; border-bottom:.5pt solid #bbb; }
+  .cover-table td:first-child { width: 22pt; }
+  .cover-guide { margin-top: 18pt; font-size: 11pt; line-height:1.4; }
+  .cover-date { margin-top: auto; font-size: 11pt; }
+  .cover-note { font-size: 8.5pt; color:#555; margin-top: 10pt; }
+
+  /* ---------- Two-column paper ---------- */
+  .paper {
+    column-count: 2;
+    column-gap: 0.26in;
+    text-align: justify;
+    font-size: 10pt;
+    line-height: 1.28;
+    hyphens: auto;
+  }
+  .span-all { column-span: all; }
+
+  .title {
+    font-size: 22pt;
+    line-height: 1.12;
+    text-align: center;
+    font-weight: normal;
+    margin: 0 0 9pt;
+    letter-spacing: .1px;
+  }
+  .authors { text-align:center; font-size: 11pt; margin: 0 0 3pt; }
+  .affiliation { text-align:center; font-size: 9pt; color:#222; margin: 0 0 10pt; line-height:1.35; }
+  .abstract { font-size: 9pt; font-weight: bold; line-height:1.25; margin: 0 0 8pt; text-align: justify; }
+  .abstract .lead, .keywords .lead { font-style: italic; }
+  .keywords { font-size: 9pt; font-weight: bold; margin: 0 0 4pt; text-align: justify; }
+
+  h2 {
+    font-size: 10pt;
+    font-weight: normal;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    margin: 13pt 0 5pt;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 10pt;
+    font-style: italic;
+    font-weight: normal;
+    text-align: left;
+    margin: 9pt 0 2.5pt;
+    break-after: avoid;
+  }
+  p { margin: 0 0 4pt; }
+  ul, ol { margin: 2pt 0 5pt; padding-left: 15pt; }
+  li { margin-bottom: 1.6pt; }
+  b, strong { font-weight: bold; }
+  em { font-style: italic; }
+
+  figure { margin: 7pt 0 8pt; text-align:center; break-inside: avoid; }
+  figcaption { font-size: 8pt; text-align:center; margin-top: 4pt; line-height:1.25; }
+
+  .diagram { border: .7pt solid #999; padding: 6pt; background:#fbfbfb; }
+  .dbox { border: .6pt solid #777; background:#fff; padding: 3.5pt 4pt; margin: 2.5pt 0; font-size: 8pt; line-height:1.2; }
+  .dhead { background:#efefef; font-weight:bold; letter-spacing:.3px; }
+  .darrow { font-size: 8pt; color:#555; margin: 1pt 0; }
+  .dbranch { display:grid; grid-template-columns:1fr 1fr; gap:3pt; }
+  .dbranch .dbox { margin:0; font-size:7.2pt; }
+  .dnote { font-size: 7.2pt; color:#444; font-style:italic; }
+
+  .eq { display:flex; align-items:baseline; margin: 4pt 0; }
+  .eq-body { flex:1; text-align:center; font-style:italic; }
+  .eq-num { width: 22pt; text-align:right; }
+
+  .table-caption {
+    font-size: 8pt;
+    text-align: center;
+    margin: 8pt 0 3pt;
+    line-height: 1.25;
+    break-after: avoid;
+  }
+  table { width:100%; border-collapse: collapse; font-size: 7.8pt; line-height:1.18; }
+  thead th { border-top: .75pt solid #000; border-bottom: .5pt solid #000; padding: 2.6pt 3pt; text-align:left; vertical-align:bottom; }
+  tbody td { padding: 2.5pt 3pt; vertical-align: top; border-bottom: .35pt solid #c9c9c9; }
+  tbody tr:last-child td { border-bottom: .75pt solid #000; }
+  td.center, th.center { text-align:center; }
+
+  .note { font-size: 8.3pt; line-height:1.25; }
+  .small { font-size: 8pt; }
+  .keep { break-inside: avoid; }
+  .wide { column-span: all; }
+
+  .refs { font-size: 8pt; line-height:1.2; padding-left: 18pt; }
+  .refs li { margin-bottom: 3pt; }
+  .refs a { color: inherit; text-decoration: none; word-break: break-all; }
+
+  .appendix-start { break-before: page; }
+
+  @page { size: A4; margin: 0.72in 0.65in; }
+  @media print {
+    html, body { background:#fff; }
+    .page { width:auto; min-height:0; margin:0; padding:0; box-shadow:none; }
+    .cover { height: 10.10in; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER PAGE ================= -->
+<section class="page">
+  <div class="cover">
+    <div class="cover-top">[College / University Name]</div>
+    <div class="cover-dept">Department of [Department Name]</div>
+    <div class="cover-rule"></div>
+    <div class="cover-kicker">Project Report</div>
+    <div class="cover-title">Mindless: A Glassmorphic Digital Wellbeing and Physical Health Application</div>
+    <div class="cover-sub">A Flutter-based mobile application for focused work, screen-time awareness, health insight, and daily physical activity</div>
+    <div class="cover-meta">
+      Submitted in partial fulfillment of the requirements for<br>
+      <strong>[Course Name / Course Code]</strong>
+    </div>
+
+    <table class="cover-table">
+      <thead>
+        <tr><th></th><th>Team Member</th><th>Roll Number</th><th>Primary Module</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>[Student Name]</td><td>[Roll No.]</td><td>Design System &amp; Shell</td></tr>
+        <tr><td>2</td><td>[Student Name]</td><td>[Roll No.]</td><td>Focus &amp; Wellbeing</td></tr>
+        <tr><td>3</td><td>[Student Name]</td><td>[Roll No.]</td><td>Health Dashboard</td></tr>
+        <tr><td>4</td><td>[Student Name]</td><td>[Roll No.]</td><td>Exercise &amp; Integration</td></tr>
+      </tbody>
+    </table>
+
+    <div class="cover-guide">
+      Under the guidance of<br>
+      <strong>[Faculty Guide Name]</strong><br>
+      [Designation]
+    </div>
+
+    <div class="cover-date">
+      Academic Year [2026&ndash;27]<br>
+      [Month, Year]
+    </div>
+    <div class="cover-note">Replace all bracketed placeholders before submission. The report follows IEEE title, abstract, citation, figure, and table conventions.</div>
+  </div>
+</section>
+
+<!-- ================= REPORT BODY ================= -->
+<section class="page">
+<main class="paper">
+
+  <h1 class="title span-all">Mindless: A Glassmorphic Digital Wellbeing and Physical Health Application</h1>
+  <p class="authors span-all">[Student Name 1], [Student Name 2], [Student Name 3], [Student Name 4]</p>
+  <p class="affiliation span-all">
+    Department of [Department Name], [College / University Name], [City, Country]<br>
+    {[email1], [email2], [email3], [email4]}
+  </p>
+
+  <div class="abstract">
+    <span class="lead">Abstract&mdash;</span>
+    Excessive screen time and sedentary behaviour are interconnected concerns for students and knowledge workers: long, uninterrupted sitting and passive phone use reduce both productivity and physical activity. Existing mobile tools address these problems separately, and many health dashboards expose dense, clinical interfaces that discourage daily use. This report presents <em>Mindless</em>, a Flutter-based front-end prototype that combines a Pomodoro-style focus timer, digital-wellbeing controls, a health dashboard, and guided exercise tracking in one coherent visual system. The application is implemented in Dart with Flutter 3.47.9 and uses only platform UI, animation, and painting primitives; there is no backend, account, or third-party state-management, charting, or storage package. A custom theme extension, eight reusable glass and 3D widgets, selective <em>BackdropFilter</em> blur, and repaint-isolated animations form the design and performance foundation. Six activity experiences are backed by custom artwork and a live workout HUD with duration, distance, pace, and calorie readouts. Verification shows a clean <em>flutter analyze</em> result and a passing widget smoke test, while asset and requirement traceability checks confirm that all six declared image paths are present. The report documents requirements, architecture, algorithms, implementation, verification, and limitations. Results are reported at the level of static verification and design-level performance analysis; integration with operating-system usage data, HealthKit or Health Connect, and persistent storage remains future work.
+  </div>
+
+  <div class="keywords">
+    <span class="lead">Index Terms&mdash;</span>
+    digital wellbeing, Flutter, focus timer, glassmorphism, health dashboard, mobile application, performance, physical activity, user interface.
+  </div>
+
+  <!-- ================= I ================= -->
+  <h2>I. Introduction</h2>
+
+  <h3>A. Background and Motivation</h3>
+  <p>
+    Smartphones have become the primary interface for study, communication, and entertainment, but their always-available nature also encourages prolonged passive use. The World Health Organization recommends regular moderate- and vigorous-intensity physical activity and explicitly advises limiting sedentary time [1]. In practice, screen-based study and leisure compete directly with movement: a student may spend several continuous hours seated and scrolling, then rely on a separate application to count steps or workouts.
+  </p>
+  <p>
+    Platform vendors have responded with digital-wellbeing dashboards and screen-time controls [2]. Independent focus methods, most notably the Pomodoro Technique, structure work into short intervals separated by breaks [3]. Both directions are useful, yet they are usually delivered as disconnected products. A user therefore moves between an OS usage panel, a timer app, a fitness tracker, and a health application, encountering inconsistent interaction patterns and visual languages in each.
+  </p>
+
+  <h3>B. Problem Statement</h3>
+  <p>
+    The project addresses four practical problems: (i) focus, screen-time awareness, and physical activity are fragmented across applications; (ii) many health interfaces are visually dense and data-first, which weakens daily engagement for non-clinical users; (iii) cloud-backed accounts and advertising-funded products raise avoidable privacy concerns for personal behaviour data; and (iv) student projects frequently demonstrate a single feature rather than an integrated, maintainable product architecture. The proposed application, <em>Mindless</em>, explores whether a calm, glassmorphic interface can unify these concerns without sacrificing rendering performance.
+  </p>
+
+  <h3>C. Objectives</h3>
+  <ol>
+    <li>Design and implement an integrated mobile application with focus, health, exercise, and personal modules.</li>
+    <li>Build a reusable design system based on a burnt-orange palette, liquid-glass surfaces, and 3D interaction primitives.</li>
+    <li>Implement a self-contained workout experience with activity selection, a live timer, derived metrics, and a completion flow.</li>
+    <li>Keep the application local-only and account-free for the prototype, with no backend dependency.</li>
+    <li>Verify static quality, asset correctness, and basic runtime boot behaviour, and document limitations transparently.</li>
+  </ol>
+
+  <h3>D. Contributions</h3>
+  <p>The report makes the following engineering contributions:</p>
+  <ol>
+    <li>An integrated four-tab application that connects focus, health, exercise, and personal settings in one flow.</li>
+    <li>A theme-extension design system with animated light/dark tokens and an explicit split between cheap gradient glass and selectively blurred glass.</li>
+    <li>A heuristic workout engine that converts elapsed time into distance, pace, calories, and steps for six activities, exposed through a live HUD and a slide-to-finish interaction.</li>
+    <li>A performance-oriented widget strategy that isolates continuous animations and avoids per-frame backdrop blur inside scrolling lists.</li>
+    <li>A traceable account of scope, verification, and limitations suitable for academic review and team handover.</li>
+  </ol>
+
+  <h3>E. Report Organization</h3>
+  <p>
+    Section II reviews the background and related practice. Section III derives functional and non-functional requirements. Section IV presents the architecture, design system, state model, and algorithms. Section V describes the implementation. Section VI reports verification results and discusses them. Section VII states limitations and future work, and Section VIII concludes. Appendices provide setup instructions, team ownership, and a demonstration and viva guide.
+  </p>
+
+  <!-- ================= II ================= -->
+  <h2>II. Background and Related Work</h2>
+
+  <h3>A. Digital Wellbeing and Screen-Time Awareness</h3>
+  <p>
+    Android exposes application-usage statistics through <em>UsageStatsManager</em>, which requires the user to grant a special access permission [4]. Commercial wellbeing suites such as Google Digital Wellbeing build dashboards, timers, and focus modes on top of this data [2]. Apple's ecosystem provides analogous screen-time reporting and app-limit controls. These systems are authoritative because they observe the device, but their interfaces are generic and are not designed around a particular user's health or study workflow. <em>Mindless</em> deliberately reproduces the <em>control surface</em> for wellbeing&mdash;Do Not Disturb, app blocking, daily limits, and bedtime reminders&mdash;while leaving OS-level enforcement for future integration.
+  </p>
+
+  <h3>B. Focus Techniques and Habit Formation</h3>
+  <p>
+    The Pomodoro Technique divides work into a fixed focus interval, traditionally 25 minutes, followed by a short break, with a longer break after several cycles [3]. Its effectiveness for many users comes from reducing the perceived size of a task and making progress visible. The implementation retains this cadence: focus (25 min), short break (5 min), and long break (15 min). Four session hearts provide lightweight, non-punitive progress feedback, and an animated 3D mascot offers a calm presence without adding notifications or gamified pressure.
+  </p>
+
+  <h3>C. Physical Activity Tracking</h3>
+  <p>
+    Physical-activity guidelines recommend regular movement and reduced sedentary time [1]. Production fitness applications derive distance and energy expenditure from GPS, inertial sensors, heart rate, or device health stores. Such integration requires runtime permissions, platform-specific plugins, and validation against reference devices. The present prototype instead uses transparent, deterministic heuristics: a nominal speed and energy rate per activity, applied to the measured elapsed time. This choice keeps the exercise flow demonstrable and testable without sensors, while making clear that the values are estimates rather than measurements.
+  </p>
+
+  <h3>D. Glassmorphism and Rendering Constraints</h3>
+  <p>
+    Glassmorphism describes translucent surfaces that combine a background blur with a light border, a soft shadow, and a specular highlight. Apple's Human Interface Guidelines describe material layers that convey depth while preserving context [5], and Material Design 3 provides a related tonal-surface system [6]. Flutter supplies the widget, compositing, and painting APIs used to realize these surfaces [7], and the visual effect itself is produced with <em>BackdropFilter</em> and <em>ImageFilter.blur</em> [8]. Because each blurred layer forces the compositor to sample and blur the content behind it, unrestricted use inside a scrolling list can become a frame-time bottleneck. The project therefore separates a cheap gradient-only glass widget from a blurred glass widget and applies the latter only to floating overlays. Flutter's performance guidance recommends minimizing expensive effects, isolating repaints, and keeping build work local [9], while <em>RepaintBoundary</em> limits the region that must be repainted [10].
+  </p>
+
+  <h3>E. Typography, Usability, and the Gap Addressed</h3>
+  <p>
+    The interface pairs Playfair Display for editorial headings [11] with Outfit for functional text [12]. This contrast supports hierarchy while keeping numeric readouts legible; tabular figures are applied to timers and metrics so that digits do not shift horizontally as values change. The interaction model follows established usability principles: visibility of system status, consistency, and direct manipulation [13], [14]. What is missing from typical student implementations is not a single novel algorithm but the combination of an integrated feature set, a coherent design language, and an explicit performance rationale. This report documents that combination and evaluates it honestly as a front-end prototype.
+  </p>
+
+  <!-- ================= III ================= -->
+  <h2>III. Requirements Analysis</h2>
+
+  <h3>A. Functional Requirements</h3>
+  <p>
+    Requirements were derived from the intended daily loop: enter the app, focus, check health, move, and review personal settings. Table I lists the requirements that are implemented in the current prototype.
+  </p>
+
+  <p class="table-caption">TABLE I<br>FUNCTIONAL REQUIREMENTS</p>
+  <table>
+    <thead><tr><th style="width:22pt;">ID</th><th>Requirement</th></tr></thead>
+    <tbody>
+      <tr><td>FR1</td><td>Present a three-page onboarding carousel with a permission step and a Get Started action.</td></tr>
+      <tr><td>FR2</td><td>Provide four primary destinations&mdash;Focus, Health, Exercise, and Me&mdash;through a persistent bottom navigation bar.</td></tr>
+      <tr><td>FR3</td><td>Offer Focus, Short Break, and Long Break timer modes with start and pause control.</td></tr>
+      <tr><td>FR4</td><td>Display a countdown dial and four session-heart indicators that update on completion.</td></tr>
+      <tr><td>FR5</td><td>Expose Do Not Disturb and App blocking controls on the Focus screen.</td></tr>
+      <tr><td>FR6</td><td>Show an animated three-ring activity summary, heart-rate readout, and four vital cards.</td></tr>
+      <tr><td>FR7</td><td>Provide a Health Data view with eleven metric groups and a detail sheet for each group.</td></tr>
+      <tr><td>FR8</td><td>List six exercise activities in a responsive image-backed grid with a horizontal switcher.</td></tr>
+      <tr><td>FR9</td><td>Open a full-bleed activity hero with a GO control and a Set goal affordance.</td></tr>
+      <tr><td>FR10</td><td>Run a live workout HUD with elapsed time, distance, pace/speed, and calories, plus pause and slide-to-finish.</td></tr>
+      <tr><td>FR11</td><td>Update daily minutes, steps, distance, and calories after a workout is finished.</td></tr>
+      <tr><td>FR12</td><td>Support light and dark themes, with light as the default, and an animated transition.</td></tr>
+      <tr><td>FR13</td><td>Show a profile card, four draggable achievement medallions, records shortcuts, and settings toggles.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>B. Non-Functional Requirements</h3>
+  <p class="table-caption">TABLE II<br>NON-FUNCTIONAL REQUIREMENTS</p>
+  <table>
+    <thead><tr><th style="width:34pt;">ID</th><th>Quality attribute and target</th></tr></thead>
+    <tbody>
+      <tr><td>NFR1</td><td><b>Visual consistency.</b> All screens use shared tokens, typography, radii, and glass primitives.</td></tr>
+      <tr><td>NFR2</td><td><b>Performance.</b> Preserve smooth interaction at 60&ndash;120&nbsp;FPS by limiting blur to floating surfaces and isolating repaints.</td></tr>
+      <tr><td>NFR3</td><td><b>Privacy.</b> No account, backend, analytics, or network data submission in the prototype.</td></tr>
+      <tr><td>NFR4</td><td><b>Maintainability.</b> Centralize colours and surfaces; avoid duplicating visual constants across screens.</td></tr>
+      <tr><td>NFR5</td><td><b>Portability.</b> Use a single Flutter codebase capable of targeting Android, iOS, web, and desktop.</td></tr>
+      <tr><td>NFR6</td><td><b>Accessibility.</b> Maintain readable contrast in both themes and size touch targets appropriately.</td></tr>
+      <tr><td>NFR7</td><td><b>Static quality.</b> Pass <em>flutter analyze</em> with no errors or warnings under the configured lint set.</td></tr>
+      <tr><td>NFR8</td><td><b>Asset discipline.</b> Ship only the declared exercise images and load each by its exact path.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>C. Assumptions and Constraints</h3>
+  <ul>
+    <li><b>Front-end only.</b> The prototype has no server, database, authentication, or synchronisation.</li>
+    <li><b>In-memory state.</b> All counters, summaries, sessions, and toggles reset when the process restarts.</li>
+    <li><b>No feature-level OS permissions.</b> The Android manifest and iOS property list declare no usage-statistics, health, sensor, notification, or location permissions. Onboarding switches are UI state only.</li>
+    <li><b>Demonstration data.</b> Health values, the seven-day streak, and historical records are static sample content.</li>
+    <li><b>Estimated workout metrics.</b> Distance, calories, pace, and steps are computed from elapsed time, not from GPS or sensors.</li>
+    <li><b>Network dependency for fonts.</b> <em>google_fonts</em> may download typefaces on first use; fallback fonts are used when unavailable.</li>
+  </ul>
+
+  <!-- ================= IV ================= -->
+  <h2>IV. System Design</h2>
+
+  <h3>A. Architectural Overview</h3>
+  <p>
+    The application follows a layered presentation architecture, illustrated in Fig. 1. Screens compose shared widgets; widgets read design tokens from the current theme; and ephemeral state is held by the screen that owns it. There is no domain or repository layer yet, which keeps the prototype compact but concentrates sample data in the presentation code.
+  </p>
+
+  <figure>
+    <div class="diagram">
+      <div class="dbox dhead">Presentation Layer</div>
+      <div class="dbox">Onboarding &middot; HomeShell &middot; Focus &middot; Health &middot; Exercise &middot; Me</div>
+      <div class="darrow">&#9660;</div>
+      <div class="dbox dhead">Design System &amp; Shared Widgets</div>
+      <div class="dbox">AppTokens / ThemeData &middot; glass surfaces &middot; 3D primitives &middot; painters</div>
+      <div class="darrow">&#9660;</div>
+      <div class="dbox dhead">Application State (in-memory)</div>
+      <div class="dbox">setState &middot; ValueNotifier &middot; Timer &middot; ChangeNotifier / InheritedNotifier</div>
+      <div class="darrow">&#9660;</div>
+      <div class="dbox dhead">Flutter Engine and Platform</div>
+      <div class="dbox">Widget tree &middot; rasterization &middot; Android &middot; iOS &middot; web &middot; desktop</div>
+    </div>
+    <figcaption>Fig. 1. Layered architecture of the Mindless prototype. State is intentionally local to each screen; a repository layer is future work.</figcaption>
+  </figure>
+
+  <h3>B. Navigation and Screen States</h3>
+  <p>
+    A single <em>HomeShell</em> hosts an <em>IndexedStack</em> so that the four primary screens retain their state while the user switches tabs. A floating, frosted navigation bar indicates the active destination with a pill and underline. Onboarding is gated by an in-memory flag in the root application widget. Within screens, mutually exclusive views are modeled as local state: Health toggles between an overview and a data list; Exercise moves from grid to hero to live HUD; Onboarding moves from carousel to permissions. Fig. 2 summarizes these transitions.
+  </p>
+
+  <figure>
+    <div class="diagram">
+      <div class="dbox">Onboarding<br><span class="dnote">intro &rarr; permissions</span></div>
+      <div class="darrow">&#9660; GET STARTED</div>
+      <div class="dbox">HomeShell<br><span class="dnote">IndexedStack + glass navigation</span></div>
+      <div class="dbranch">
+        <div class="dbox">Focus<br><span class="dnote">timer &middot; hearts &middot; toggles</span></div>
+        <div class="dbox">Health<br><span class="dnote">overview &harr; data</span></div>
+        <div class="dbox">Exercise<br><span class="dnote">grid &rarr; hero &rarr; HUD</span></div>
+        <div class="dbox">Me<br><span class="dnote">profile &middot; records &middot; settings</span></div>
+      </div>
+      <div class="darrow">&#9660;</div>
+      <div class="dbox dhead">Shared overlays</div>
+      <div class="dbox">Glass bottom navigation &middot; modal detail sheets &middot; snackbars</div>
+    </div>
+    <figcaption>Fig. 2. Navigation and intra-screen state transitions.</figcaption>
+  </figure>
+
+  <h3>C. Design Tokens and Theme Model</h3>
+  <p>
+    A Flutter <em>ThemeExtension</em> named <em>AppTokens</em> carries 19 fields: surfaces, borders, text levels, navigation colours, sheet and chip colours, four glass fields, and a shadow list. Two constant instances, <em>AppTokens.dark</em> and <em>AppTokens.light</em>, are registered in the <em>ThemeData</em>. Because the extension implements <em>lerp</em>, every colour animates during the 420&nbsp;ms light/dark transition. Table III lists the core brand values.
+  </p>
+
+  <p class="table-caption">TABLE III<br>CORE BRAND AND GLASS TOKENS</p>
+  <table>
+    <thead><tr><th>Token</th><th>Dark theme</th><th>Light theme</th></tr></thead>
+    <tbody>
+      <tr><td>Brand</td><td colspan="2"><code>#E07A45</code> (shared)</td></tr>
+      <tr><td>Brand glow</td><td colspan="2"><code>#F09A6A</code> (shared)</td></tr>
+      <tr><td>Background</td><td><code>#0A0908</code></td><td><code>#F8F5F2</code></td></tr>
+      <tr><td>Card</td><td><code>#171513</code></td><td><code>#FFFCFA</code></td></tr>
+      <tr><td>Glass fill</td><td>white 8%</td><td>white 68%</td></tr>
+      <tr><td>Glass border</td><td>white 14%</td><td>white 55%</td></tr>
+      <tr><td>Text</td><td><code>#F6F2EE</code></td><td><code>#1E1815</code></td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    Material component themes override switches, sliders, progress indicators, app bars, and bottom sheets so that the burnt-orange identity is consistent without per-widget colour decisions. Google Fonts supplies Playfair Display for headings and Outfit for interface text [11], [12].
+  </p>
+
+  <h3>D. Glass and 3D Surface Strategy</h3>
+  <p>
+    The design system separates visual richness from rendering cost. Table IV summarises the surface hierarchy and where each primitive is allowed to appear.
+  </p>
+
+  <p class="table-caption">TABLE IV<br>SURFACE HIERARCHY AND USAGE</p>
+  <table>
+    <thead><tr><th style="width:64pt;">Primitive</th><th>Composition</th><th>Permitted use</th></tr></thead>
+    <tbody>
+      <tr><td><b>GlassContainer</b></td><td>Multi-stop translucent gradient, specular top rim, radial gloss, edge highlight, soft shadow; no blur.</td><td>Cards, rows, summary panels, sheets&mdash;including scrolling lists.</td></tr>
+      <tr><td><b>GlassBlurSurface</b></td><td><em>ClipRRect</em> + <em>BackdropFilter</em> (sigma 16&ndash;18), tint gradient, border, highlight.</td><td>Bottom navigation, hero control dock, HUD metric pills.</td></tr>
+      <tr><td><b>AmbientGlow</b></td><td>Static <em>ImageFiltered</em> blur (sigma 60) over a coloured circle.</td><td>Background ambience behind content.</td></tr>
+      <tr><td><b>Press3D</b></td><td>Animated vertical translation (2&ndash;5&nbsp;px, 110&nbsp;ms down / 180&nbsp;ms up).</td><td>Buttons, cards, data rows.</td></tr>
+      <tr><td><b>Tilt3DCard</b></td><td><em>Matrix4</em> perspective with pointer-driven rotation and eased reset.</td><td>Exercise cards, health hero.</td></tr>
+      <tr><td><b>Raised3DButton</b></td><td>Vertical gradient, border, coloured shadow, press depression.</td><td>Primary actions (START, GO, CONTINUE, DONE).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>E. State Management Design</h3>
+  <p>
+    No external state-management package is used. The theme is the only application-wide concern; it is owned by a <em>ThemeController</em> that extends <em>ChangeNotifier</em> and is exposed through <em>ThemeScope</em>, an <em>InheritedNotifier</em>. Screens read it with <em>ThemeScope.of</em> and rebuild when the mode changes. All other state is local and intentionally short-lived, as shown in Table V.
+  </p>
+
+  <p class="table-caption">TABLE V<br>STATE OWNERSHIP</p>
+  <table>
+    <thead><tr><th style="width:72pt;">State</th><th>Owner</th><th>Mechanism</th></tr></thead>
+    <tbody>
+      <tr><td>Theme mode</td><td>ThemeController</td><td>ChangeNotifier + InheritedNotifier</td></tr>
+      <tr><td>Onboarding completion</td><td>Root app state</td><td><em>bool</em> + setState</td></tr>
+      <tr><td>Active tab</td><td>HomeShell</td><td><em>int</em> + setState</td></tr>
+      <tr><td>Focus timer and mode</td><td>FocusScreen</td><td>ValueNotifier + periodic Timer</td></tr>
+      <tr><td>Focus toggles</td><td>FocusScreen</td><td><em>bool</em> + setState</td></tr>
+      <tr><td>Health sub-view</td><td>HealthScreen</td><td><em>bool</em> + AnimatedSwitcher</td></tr>
+      <tr><td>Exercise selection and summary</td><td>ExerciseScreen</td><td>setState fields</td></tr>
+      <tr><td>Workout clock</td><td>ExerciseScreen</td><td>ValueNotifier<int> + Timer</td></tr>
+      <tr><td>Settings toggles</td><td>MeScreen</td><td><em>bool</em> + setState</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    This choice is appropriate for a prototype: it minimizes dependencies and makes data flow explicit. Its cost is that state cannot survive process death and that demo values are embedded in widgets. Section VII records the migration path.
+  </p>
+
+  <h3>F. Data Entities</h3>
+  <p>
+    Five private value types structure the UI: an exercise descriptor, a health metric row, an achievement badge, an onboarding page descriptor, and the focus-mode mapping. None is serializable in the current build. The exercise entity is representative: it holds a display name, an asset path, an icon, an accent colour, and a subtitle. The health metric entity holds a title, a short value, an icon, an accent colour, and a multi-line detail string used by the bottom sheet.
+  </p>
+
+  <h3>G. Workout Metric Algorithm</h3>
+  <p>
+    For elapsed time <em>t</em> in seconds, activity speed <em>v</em> in km/h, and energy rate <em>r</em> in kcal/min, the live HUD computes distance and energy as
+  </p>
+  <div class="eq"><span class="eq-body">d = v &middot; t / 3600</span><span class="eq-num">(1)</span></div>
+  <div class="eq"><span class="eq-body">C = round( (t / 60) &middot; r )</span><span class="eq-num">(2)</span></div>
+  <p>
+    Pace is derived from distance and time and formatted to minutes and seconds per kilometre:
+  </p>
+  <div class="eq"><span class="eq-body">P = t / d &nbsp;&nbsp;(s/km)</span><span class="eq-num">(3)</span></div>
+  <p>
+    Steps are incremented only for running and walking activities:
+  </p>
+  <div class="eq"><span class="eq-body">S = 2t &nbsp;if run or walk; &nbsp;0 otherwise</span><span class="eq-num">(4)</span></div>
+
+  <p class="table-caption">TABLE VI<br>ACTIVITY HEURISTICS</p>
+  <table>
+    <thead><tr><th>Activity</th><th class="center">Speed (km/h)</th><th class="center">kcal/min</th><th class="center">Steps</th></tr></thead>
+    <tbody>
+      <tr><td>Outdoor / Indoor run</td><td class="center">8.5</td><td class="center">10.0</td><td class="center">2t</td></tr>
+      <tr><td>Outdoor walk</td><td class="center">5.0</td><td class="center">4.5</td><td class="center">2t</td></tr>
+      <tr><td>Outdoor / Indoor cycle</td><td class="center">18.0</td><td class="center">7.5</td><td class="center">0</td></tr>
+      <tr><td>Pool swim</td><td class="center">2.0</td><td class="center">8.0</td><td class="center">0</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    The values are nominal estimates intended for demonstration. They are deterministic, easy to explain, and independent of device hardware, but they are not physiological measurements. The completion flow rounds elapsed time up to whole minutes, adds the derived values to the in-memory daily summary, resets the clock, and shows a confirmation snackbar.
+  </p>
+
+  <h3>H. Focus Timer and Animation Model</h3>
+  <p>
+    The focus timer stores remaining seconds, the selected mode, a running flag, and a completed-session count in <em>ValueNotifier</em> objects. A one-second periodic timer decrements the remainder while running; on reaching zero it stops, increments the completed count up to four, and resets the dial press animation. Mode changes cancel the timer and reset the remainder to 1500, 300, or 900 seconds. The dial itself is a <em>CustomPainter</em> that draws a track, sixty tick marks, a sweep-gradient arc, and a knob. Continuous visual effects&mdash;breathing mascot, dial press, ring entrance, and radar pulse&mdash;are driven by animation controllers and isolated with <em>RepaintBoundary</em>.
+  </p>
+
+  <!-- ================= V ================= -->
+  <h2>V. Implementation</h2>
+
+  <h3>A. Development Environment</h3>
+  <p class="table-caption">TABLE VII<br>TOOLCHAIN</p>
+  <table>
+    <tbody>
+      <tr><td><b>Framework</b></td><td>Flutter 3.47.9 (stable)</td></tr>
+      <tr><td><b>Language</b></td><td>Dart 3.13.7, SDK constraint <code>^3.13.7</code></td></tr>
+      <tr><td><b>Application ID</b></td><td><code>com.example.mind_less</code> (template default)</td></tr>
+      <tr><td><b>Android build</b></td><td>Gradle Kotlin DSL, Java/JVM 17, Flutter default SDK levels</td></tr>
+      <tr><td><b>Editor / VCS</b></td><td>Android Studio or VS Code; Git with GitHub remote</td></tr>
+      <tr><td><b>Static checks</b></td><td><code>flutter_lints ^6.0.0</code></td></tr>
+      <tr><td><b>Dependencies</b></td><td><code>google_fonts ^6.2.1</code>, <code>cupertino_icons ^1.0.8</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>B. Code Organization</h3>
+  <p>
+    The <code>lib/</code> tree contains 11 Dart files and approximately 2,524 lines. Responsibilities are deliberately narrow, as summarized in Table VIII.
+  </p>
+
+  <p class="table-caption">TABLE VIII<br>SOURCE FILE RESPONSIBILITIES</p>
+  <table>
+    <thead><tr><th style="width:96pt;">File</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td><code>main.dart</code></td><td>Binding initialization, transparent system UI, ThemeScope, MaterialApp, onboarding gate.</td></tr>
+      <tr><td><code>home_shell.dart</code></td><td>Four-tab IndexedStack, ambient glows, floating glass navigation.</td></tr>
+      <tr><td><code>onboarding_screen.dart</code></td><td>Three-page carousel, permission switches, Get Started.</td></tr>
+      <tr><td><code>focus_screen.dart</code></td><td>Timer state, dial painter, session hearts, wellbeing toggles.</td></tr>
+      <tr><td><code>health_screen.dart</code></td><td>Ring painter, vital cards, metric list, detail sheets.</td></tr>
+      <tr><td><code>exercise_screen.dart</code></td><td>Activity grid, hero, live HUD, finish slider, metric heuristics.</td></tr>
+      <tr><td><code>me_screen.dart</code></td><td>Profile, medallions, records, settings, theme pill.</td></tr>
+      <tr><td><code>app_theme.dart</code></td><td>AppColors, AppTokens extension, light and dark ThemeData, typography.</td></tr>
+      <tr><td><code>theme_controller.dart</code></td><td>ThemeController and ThemeScope.</td></tr>
+      <tr><td><code>three_d_widgets.dart</code></td><td>Eight shared glass and 3D primitives.</td></tr>
+      <tr><td><code>heart_mascot.dart</code></td><td>Painted 3D heart and session-heart dots.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>C. Theme and Typography Implementation</h3>
+  <p>
+    <em>AppTheme</em> builds Material 3 themes from a fixed brightness and token instance. The colour scheme is seeded from the brand colour but explicitly overrides primary, secondary, surface, and outline so that generated tonal values cannot drift from the design. Switch, slider, progress, app-bar, and bottom-sheet themes use the same palette. The root widget switches themes in 420&nbsp;ms with an ease-in-out quart curve; <em>AppTokens.lerp</em> interpolates all surfaces during that interval. Light mode is the default, while the Me screen exposes a compact animated toggle.
+  </p>
+  <p>
+    Typography is centralized in <em>AppTheme.serif</em> and <em>AppTheme.sans</em> factories so that a font or weight change propagates across screens. Numeric displays use <em>FontFeature.tabularFigures</em> to prevent horizontal jitter during countdowns and metric updates.
+  </p>
+
+  <h3>D. Screen Implementation Summary</h3>
+  <p>
+    <b>Onboarding.</b> A <em>PageView</em> presents three value propositions, with the 3D heart on the middle page. Skip and Next advance to a permissions step containing health, notification, and screen-time switches. The final button calls the root callback that flips the in-memory onboarding flag. Because the flag is not persisted, onboarding reappears after a restart.
+  </p>
+  <p>
+    <b>Focus.</b> The hero card contains the breathing mascot, the countdown dial, four session hearts, and a full-width START/PAUSE button. A wrap of glass pills selects the mode. Below the hero, two glass rows expose Do Not Disturb and App blocking. Both toggles and all mode selections are local UI state; they do not call platform APIs.
+  </p>
+  <p>
+    <b>Health.</b> The overview combines a tiltable glass hero, an animated three-ring painter (Move 70%, Exercise 56%, Stand 66%), a central heart-rate readout, four vital cards, and a Health Data entry card. The data view lists eleven metrics&mdash;Profile, Steps, Distance, Calories, Sleep, Menstrual period, Exercise, Heart health, Stress, Oxygen saturation, and Weight&mdash;each opening a modal bottom sheet with a detail string and a DONE button.
+  </p>
+  <p>
+    <b>Exercise.</b> The grid uses <em>SliverGridDelegateWithFixedCrossAxisCount</em> with two columns, a 0.82 aspect ratio, 14&nbsp;px spacing, and 20&nbsp;px radii. Each card paints the activity image with <em>BoxFit.cover</em>, a bottom vignette, a corner vignette, an accent bar, and a frosted border, and supports pointer tilt. A horizontal chip list and the grid share the same selection index. Tapping a card opens the hero, which presents the artwork full-bleed, an activity pill, a frosted bottom dock, a settings action, a Set goal affordance, and the pulsing GO control. GO starts the live HUD: a large tabular timer, three frosted metric pills, pause/play, and a draggable finish control. The finish control must travel past 82% of its track before the workout is committed.
+  </p>
+  <p>
+    <b>Me.</b> The screen presents a profile card with a seven-day streak, four horizontally scrollable achievement medallions that rotate under horizontal drag, record shortcuts that open informational sheets, three settings toggles, the theme pill, and the version label.
+  </p>
+
+  <h3>E. Asset Integration</h3>
+  <p>
+    The six activity images are registered through the directory entry <code>assets/images/</code> in <code>pubspec.yaml</code> and referenced with exact capitalization and spacing. Each image is wrapped in <em>Image.asset</em> with <em>BoxFit.cover</em>, alignment (0.15,&nbsp;&minus;0.1), and an <em>errorBuilder</em> that falls back to a tinted icon panel. Table IX confirms the declared paths.
+  </p>
+
+  <p class="table-caption">TABLE IX<br>EXERCISE ASSET VERIFICATION</p>
+  <table>
+    <thead><tr><th>Declared path</th><th class="center">Size</th><th class="center">Present</th></tr></thead>
+    <tbody>
+      <tr><td><code>assets/images/Outdoor run.png</code></td><td class="center">4.1 MB</td><td class="center">Yes</td></tr>
+      <tr><td><code>assets/images/Indoor run.png</code></td><td class="center">4.6 MB</td><td class="center">Yes</td></tr>
+      <tr><td><code>assets/images/Outdoor walk.png</code></td><td class="center">4.3 MB</td><td class="center">Yes</td></tr>
+      <tr><td><code>assets/images/Outdoor cycle.png</code></td><td class="center">4.7 MB</td><td class="center">Yes</td></tr>
+      <tr><td><code>assets/images/Indoor cycle.png</code></td><td class="center">4.7 MB</td><td class="center">Yes</td></tr>
+      <tr><td><code>assets/images/Pool Swim.png</code></td><td class="center">5.3 MB</td><td class="center">Yes</td></tr>
+    </tbody>
+  </table>
+  <p class="note">
+    Total artwork is approximately 27.8&nbsp;MB. A separate screenshot file exists in the folder but is not referenced by the application or the manifest. The total is acceptable for a local build but should be reduced before distribution.
+  </p>
+
+  <h3>F. Performance-Oriented Implementation</h3>
+  <p>
+    The rendering strategy is summarized in Table X. These are design measures, not measured frame-time guarantees; formal profiling on reference devices is identified as future work.
+  </p>
+
+  <p class="table-caption">TABLE X<br>PERFORMANCE-ORIENTED DESIGN MEASURES</p>
+  <table>
+    <thead><tr><th style="width:92pt;">Measure</th><th>Implementation</th><th>Rationale</th></tr></thead>
+    <tbody>
+      <tr><td>Selective blur</td><td><em>BackdropFilter</em> only on navigation, hero dock, and HUD pills; at most a handful of layers on screen.</td><td>Blur forces offscreen sampling; keeping it off list items protects scrolling.</td></tr>
+      <tr><td>Cheap glass</td><td><em>GlassContainer</em> uses gradients, borders, and shadows only.</td><td>Rich appearance without per-frame blur cost.</td></tr>
+      <tr><td>Repaint isolation</td><td><em>RepaintBoundary</em> around mascot, dial, activity rings, and radar.</td><td>Continuous animation does not repaint surrounding content [10].</td></tr>
+      <tr><td>Granular rebuilds</td><td><em>ValueNotifier</em> and <em>ValueListenableBuilder</em> for timers and counters.</td><td>Only affected readouts rebuild each second.</td></tr>
+      <tr><td>Transform motion</td><td>Translation, scale, and matrix tilt instead of animated opacity.</td><td>Avoids per-frame <em>saveLayer</em> work.</td></tr>
+      <tr><td>Painter discipline</td><td><em>shouldRepaint</em> compares progress and colour inputs.</td><td>Skips redundant paint passes.</td></tr>
+      <tr><td>Static ambience</td><td><em>AmbientGlow</em> is blurred once and not animated.</td><td>Depth cue without recurring filter cost.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ================= VI ================= -->
+  <h2>VI. Results and Discussion</h2>
+
+  <h3>A. Verification Environment and Method</h3>
+  <p>
+    Verification was performed on a Windows development host with Flutter 3.47.9 stable and Dart 3.13.7, using the Android toolchain (Java 17). Three methods were applied: static analysis across the Dart source, an automated widget smoke test, and requirement and asset traceability by source inspection. On-device visual acceptance was not formally recorded and is therefore distinguished from the checks below.
+  </p>
+
+  <h3>B. Static Analysis and Automated Test</h3>
+  <p>
+    Running <code>flutter analyze</code> with the project lint configuration produced <b>&ldquo;No issues found!&rdquo;</b>, satisfying NFR7. Running <code>flutter test</code> executed the single smoke test, which pumps <em>MindlessApp</em> and asserts that the root widget is present; the result was <b>&ldquo;All tests passed!&rdquo;</b> (1 test). This confirms that the application boots without an immediate widget-tree exception, but it does not exercise navigation, timers, or layouts.
+  </p>
+
+  <h3>C. Requirement Verification</h3>
+  <p class="table-caption">TABLE XI<br>REQUIREMENT VERIFICATION MATRIX</p>
+  <table class="wide">
+    <thead><tr><th style="width:36pt;">ID</th><th style="width:150pt;">Requirement</th><th>Verification evidence</th><th style="width:74pt;">Status</th></tr></thead>
+    <tbody>
+      <tr><td>FR1</td><td>Onboarding carousel and permissions</td><td>Page controller, three page descriptors, permission switches, completion callback present.</td><td>Verified*</td></tr>
+      <tr><td>FR2</td><td>Four-tab navigation</td><td>IndexedStack with Focus, Health, Exercise, Me; floating glass bar updates the index.</td><td>Verified*</td></tr>
+      <tr><td>FR3</td><td>Focus modes and start/pause</td><td>Three durations, periodic timer, running flag, mode reset logic.</td><td>Verified*</td></tr>
+      <tr><td>FR4</td><td>Countdown dial and session hearts</td><td>Custom painter with progress arc; four dots bound to the completion count.</td><td>Verified*</td></tr>
+      <tr><td>FR5</td><td>Wellbeing toggles</td><td>Two switch rows backed by local booleans.</td><td>Verified*</td></tr>
+      <tr><td>FR6</td><td>Health rings and vitals</td><td>Three-ring painter, animated entrance, heart-rate centre, four metric cards.</td><td>Verified*</td></tr>
+      <tr><td>FR7</td><td>Eleven metric groups and sheets</td><td>All eleven rows declared; each row opens a modal sheet with detail text.</td><td>Verified*</td></tr>
+      <tr><td>FR8</td><td>Six image-backed activities</td><td>Six exact asset paths, two-column grid, horizontal switcher, fallback builder.</td><td>Verified*</td></tr>
+      <tr><td>FR9</td><td>Hero launch and GO</td><td>Full-bleed image, dock, settings action, Set goal, pulsing GO.</td><td>Verified*</td></tr>
+      <tr><td>FR10</td><td>Live HUD and finish gesture</td><td>Elapsed timer, three metric pills, pause/play, 82% slide threshold.</td><td>Verified*</td></tr>
+      <tr><td>FR11</td><td>Daily summary update</td><td>Completion adds minutes, distance, calories, and (for run/walk) steps.</td><td>Verified*</td></tr>
+      <tr><td>FR12</td><td>Theme support</td><td>Light and dark ThemeData, light default, animated toggle and 420&nbsp;ms transition.</td><td>Verified*</td></tr>
+      <tr><td>FR13</td><td>Profile, medallions, settings</td><td>Profile card, four draggable medallions, records sheets, three toggles, version label.</td><td>Verified*</td></tr>
+    </tbody>
+  </table>
+  <p class="note">
+    * Verified through static source inspection and the passing boot smoke test. Visual, gesture, and layout acceptance on a physical device remains recommended. No automated UI or golden tests exist yet.
+  </p>
+
+  <h3>D. Asset and Build Observations</h3>
+  <p>
+    All six declared image files exist with the exact names used in code, and the directory is registered in <code>pubspec.yaml</code>. During development, a debug build failed while copying assets because the host drive holding the project had no free space; the build output was redirected to another drive and dependency resolution was repeated successfully. This is an environment constraint rather than an application defect, but it reinforces the need to budget for asset size. The six images account for roughly 27.8&nbsp;MB before APK compression and decode buffers.
+  </p>
+
+  <h3>E. Performance Discussion</h3>
+  <p>
+    The application is structured to avoid the most common Flutter glass-effect mistakes: blur is not applied to every card, scrolling lists contain no <em>BackdropFilter</em>, timers rebuild only their readouts, and continuous painters are repaint-isolated. Static analysis and code review support these claims. However, no frame-time traces, raster-thread measurements, or memory profiles were captured. Consequently, the 60&ndash;120&nbsp;FPS objective should be read as a design target for the implemented strategy, not as an empirically demonstrated result. A rigorous evaluation would use Flutter DevTools on a mid-range physical device, measure worst-case jank during list scrolling and theme transitions, and report 90th-percentile frame times.
+  </p>
+
+  <h3>F. Discussion of Strengths and Weaknesses</h3>
+  <p>
+    <b>Strengths.</b> The prototype is visually coherent and structurally small enough to understand quickly: a shared token system, reusable glass and 3D primitives, and four clear feature modules. The exercise flow is unusually complete for a student prototype, covering selection, launch, live metrics, pause, completion, and summary mutation. The performance rationale is explicit and reflected in the code rather than asserted only in documentation. The absence of a backend simplifies privacy and deployment.
+  </p>
+  <p>
+    <b>Weaknesses.</b> The most significant weakness is that the product behaviour is simulated: health values, streaks, and records are sample data; screen-time controls are cosmetic; workouts are not sensor-driven; and nothing persists. The second is documentation of runtime quality: a single smoke test cannot detect layout overflows on small screens, gesture regressions, or performance degradation. The third is distribution readiness: template application identifiers, debug signing, and large unoptimized assets remain. These weaknesses are acceptable for an academic front-end prototype only because they are stated explicitly and paired with a migration plan.
+  </p>
+
+  <!-- ================= VII ================= -->
+  <h2>VII. Limitations and Future Work</h2>
+  <p class="table-caption">TABLE XII<br>LIMITATIONS AND MITIGATION PATH</p>
+  <table class="wide">
+    <thead><tr><th style="width:118pt;">Limitation</th><th>Impact</th><th>Mitigation / future work</th></tr></thead>
+    <tbody>
+      <tr><td>In-memory state only</td><td>All data resets on restart.</td><td>Introduce repositories backed by <em>shared_preferences</em> for flags and a local database for sessions and workouts.</td></tr>
+      <tr><td>No OS usage integration</td><td>Screen-time controls do not affect the device.</td><td>Android <em>UsageStatsManager</em> with special access [4]; iOS DeviceActivity / Family Controls with entitlements.</td></tr>
+      <tr><td>Demo health data</td><td>Insights are not personalised or medically meaningful.</td><td>Health Connect and HealthKit integration, permission flows, and data normalisation.</td></tr>
+      <tr><td>Heuristic workout metrics</td><td>Distance and calories are estimates.</td><td>GPS and sensor plugins, activity recognition, heart-rate input, and validation against reference devices.</td></tr>
+      <tr><td>Large image assets</td><td>APK size and decode memory are high.</td><td>Resize to display density, convert to WebP, use <em>cacheWidth</em>, and lazy-load lower-resolution thumbnails.</td></tr>
+      <tr><td>Runtime font download</td><td>First-run typography depends on network and cache.</td><td>Bundle Playfair Display and Outfit font files and declare them in <code>pubspec.yaml</code>.</td></tr>
+      <tr><td>Onboarding not persisted</td><td>Intro repeats on every launch.</td><td>Store a completion flag and expose a replay action in settings.</td></tr>
+      <tr><td>Template identity and signing</td><td>Not ready for store publication.</td><td>Set a unique application ID, release keystore, launcher icons, and display names.</td></tr>
+      <tr><td>Limited automated testing</td><td>Regressions may escape review.</td><td>Widget tests per screen, golden tests for key layouts, integration tests for timer and workout flows, and CI running analyze and test.</td></tr>
+      <tr><td>No accessibility or localisation audit</td><td>Risk of exclusion and untranslated content.</td><td>Semantics labels, dynamic type checks, contrast verification, and an <em>l10n</em> pipeline.</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    The recommended engineering sequence is: first extract models and repositories so that state can be persisted; then add real platform integrations behind permission-aware adapters; then optimise assets and typography for distribution; and finally expand automated and on-device testing. This order preserves the current UI while replacing simulated data underneath it.
+  </p>
+
+  <!-- ================= VIII ================= -->
+  <h2>VIII. Conclusion</h2>
+  <p>
+    This report presented Mindless, a Flutter-based digital-wellbeing and physical-health prototype that integrates a Pomodoro focus timer, a health dashboard, six exercise experiences, and personal settings. The application demonstrates that a coherent liquid-glass visual system can be implemented with platform primitives alone, and that performance-sensitive choices&mdash;selective blur, gradient-only glass for lists, repaint isolation, granular notifier rebuilds, and transform-based motion&mdash;can be designed into the architecture from the start.
+  </p>
+  <p>
+    The implementation passes static analysis and a boot smoke test, and all six declared exercise assets are present and correctly referenced. The principal limitations are the absence of persistence and real operating-system or health integrations, the use of demonstration data, and the lack of systematic on-device performance and UI testing. These are not hidden: they define the boundary between a polished front-end prototype and a production wellbeing product. With a repository layer, permission-aware integrations, asset optimisation, and a broader test suite, the same design system and screen structure can support a deployable release.
+  </p>
+  <p>
+    From an engineering-education perspective, the project's main lesson is that visual ambition and performance discipline are compatible only when rendering cost is treated as an architectural concern rather than a post-hoc optimisation. The glass aesthetic is therefore paired with an explicit surface hierarchy, and every continuous animation is isolated by design.
+  </p>
+
+  <!-- ================= ACKNOWLEDGMENT ================= -->
+  <h2>Acknowledgment</h2>
+  <p>
+    The authors thank [Faculty Guide Name] for guidance on requirements, architecture, and evaluation, and [Department / Institution] for providing the laboratory and device resources used during development. [Optional: acknowledge peers, reviewers, or sponsors.]
+  </p>
+
+  <!-- ================= REFERENCES ================= -->
+  <h2 class="appendix-start">References</h2>
+  <ol class="refs">
+    <li>World Health Organization, <i>WHO Guidelines on Physical Activity and Sedentary Behaviour</i>. Geneva, Switzerland: World Health Organization, 2020. [Online]. Available: https://www.who.int/publications/i/item/9789240015128</li>
+    <li>Google, &ldquo;Digital Wellbeing,&rdquo; Google. [Online]. Available: https://wellbeing.google/</li>
+    <li>F. Cirillo, <i>The Pomodoro Technique: The Acclaimed Time-Management System That Has Transformed How We Work</i>. New York, NY, USA: Currency, 2018.</li>
+    <li>Android Developers, &ldquo;UsageStatsManager,&rdquo; Android API Reference. [Online]. Available: https://developer.android.com/reference/android/app/usage/UsageStatsManager</li>
+    <li>Apple Inc., &ldquo;Materials,&rdquo; Human Interface Guidelines. [Online]. Available: https://developer.apple.com/design/human-interface-guidelines/materials</li>
+    <li>Material Design, &ldquo;Material Design 3.&rdquo; [Online]. Available: https://m3.material.io/</li>
+    <li>Flutter Team, &ldquo;Flutter documentation,&rdquo; Google. [Online]. Available: https://docs.flutter.dev/</li>
+    <li>Flutter Team, &ldquo;BackdropFilter class,&rdquo; Flutter API documentation. [Online]. Available: https://api.flutter.dev/flutter/widgets/BackdropFilter-class.html</li>
+    <li>Flutter Team, &ldquo;Performance best practices,&rdquo; Flutter documentation. [Online]. Available: https://docs.flutter.dev/perf/best-practices</li>
+    <li>Flutter Team, &ldquo;RepaintBoundary class,&rdquo; Flutter API documentation. [Online]. Available: https://api.flutter.dev/flutter/widgets/RepaintBoundary-class.html</li>
+    <li>Google Fonts, &ldquo;Playfair Display.&rdquo; [Online]. Available: https://fonts.google.com/specimen/Playfair+Display</li>
+    <li>Google Fonts, &ldquo;Outfit.&rdquo; [Online]. Available: https://fonts.google.com/specimen/Outfit</li>
+    <li>J. Nielsen, <i>Usability Engineering</i>. San Francisco, CA, USA: Morgan Kaufmann, 1993.</li>
+    <li>B. Shneiderman, C. Plaisant, M. Cohen, S. Jacobs, and N. Elmqvist, <i>Designing the User Interface: Strategies for Effective Human-Computer Interaction</i>, 6th ed. Hoboken, NJ, USA: Pearson, 2016.</li>
+  </ol>
+
+  <!-- ================= APPENDICES ================= -->
+  <h2 class="appendix-start">Appendix A: Build and Run Procedure</h2>
+  <p>
+    The project is a standard Flutter application. The following commands reproduce the verified environment:
+  </p>
+  <pre>git clone https://github.com/singhkrishna172/mind_less.git
+cd mind_less
+flutter --version          # expect 3.47.9 stable / Dart 3.13.7
+flutter pub get
+
+flutter analyze            # expected: No issues found!
+flutter test               # expected: All tests passed!
+
+flutter devices
+flutter run -d &lt;device-id&gt;
+flutter build apk --debug  # or --release after adding signing</pre>
+  <p>
+    If a build fails while copying assets, confirm that the drive containing the project and the Flutter build directory has sufficient free space, run <code>flutter clean</code>, and fetch dependencies again. Android release builds currently use the template debug signing configuration and must be reconfigured before publication.
+  </p>
+
+  <h2>Appendix B: Team Ownership and Contribution Guide</h2>
+  <p>
+    The table below is a suggested division for explanation and assessment. Primary ownership indicates the module a member should be able to defend in depth; every member should still be able to explain the shared architecture, theme system, and limitations.
+  </p>
+  <p class="table-caption">TABLE XIII<br>SUGGESTED MODULE OWNERSHIP</p>
+  <table class="wide">
+    <thead><tr><th style="width:56pt;">Member</th><th style="width:112pt;">Primary module</th><th>Files and topics to explain</th><th style="width:52pt;">Share</th></tr></thead>
+    <tbody>
+      <tr><td>[Name 1]</td><td>Design system and shell</td><td><code>app_theme.dart</code>, <code>theme_controller.dart</code>, <code>home_shell.dart</code>, <code>three_d_widgets.dart</code>; tokens, glass hierarchy, navigation, performance rules.</td><td class="center">25%</td></tr>
+      <tr><td>[Name 2]</td><td>Focus and wellbeing</td><td><code>focus_screen.dart</code>, <code>heart_mascot.dart</code>, <code>onboarding_screen.dart</code>; timer algorithm, dial painter, session hearts, toggles, onboarding flow.</td><td class="center">25%</td></tr>
+      <tr><td>[Name 3]</td><td>Health dashboard</td><td><code>health_screen.dart</code>; ring painter, animation entrance, metric model, detail sheets, demo-data boundary.</td><td class="center">25%</td></tr>
+      <tr><td>[Name 4]</td><td>Exercise and integration</td><td><code>exercise_screen.dart</code>, <code>main.dart</code>; grid, hero, HUD, metric equations, finish gesture, onboarding gate, build and test verification.</td><td class="center">25%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">
+    Replace names and percentages as required by the institution. Contribution share should reflect actual work, not the suggested split above.
+  </p>
+
+  <h2>Appendix C: Demonstration and Viva Guide</h2>
+  <h3>A. Five-Minute Demonstration Sequence</h3>
+  <ol>
+    <li><b>Onboarding (30 s).</b> Show the carousel, the 3D mascot page, the permissions step, and Get Started. State clearly that the switches are UI-only in this prototype.</li>
+    <li><b>Focus (60 s).</b> Switch between Focus, Short Break, and Long Break; start the timer; pause; point out the dial arc, tick marks, tabular digits, session hearts, and the two wellbeing toggles.</li>
+    <li><b>Health (60 s).</b> Let the activity rings animate; tilt the hero card; open Health Data; tap Heart health or Sleep to show the detail sheet; identify the eleven metric groups.</li>
+    <li><b>Exercise (120 s).</b> Select Pool swim from the horizontal switcher; open its hero; start GO; show duration, distance, pace, and calories updating; pause; slide to finish; show the summary change and confirmation snackbar.</li>
+    <li><b>Me (30 s).</b> Drag an achievement medallion; toggle the theme; note that light is the default and that the transition is animated.</li>
+    <li><b>Architecture close (60 s).</b> Explain the four-tab shell, the theme extension, selective blur, repaint boundaries, and the in-memory limitation. Mention the test and analysis results.</li>
+  </ol>
+
+  <h3>B. Likely Questions and Concise Answers</h3>
+  <ul>
+    <li><b>Is screen-time tracking real?</b> No. The interface exposes the intended controls, but no OS usage API is called. The manifest declares no usage permission.</li>
+    <li><b>Why is there no backend?</b> The prototype is local-first to reduce privacy risk and complexity; persistence and sync are future work.</li>
+    <li><b>How are workout values calculated?</b> Deterministically from elapsed time using per-activity speed and energy-rate constants; equations (1)&ndash;(4) and Table VI document them.</li>
+    <li><b>How do you keep glass effects fast?</b> Only floating overlays use <em>BackdropFilter</em>; list surfaces use gradient glass; continuous animations are repaint-isolated; timers rebuild through notifiers.</li>
+    <li><b>Did you measure FPS?</b> Not yet. The design targets 60&ndash;120&nbsp;FPS and the report distinguishes design measures from measured results.</li>
+    <li><b>Why Flutter?</b> One codebase, strong custom painting for dials and rings, mature theming, and straightforward Android/iOS deployment.</li>
+    <li><b>How would you add persistence?</b> Extract models and repositories, then store flags in preferences and time-series records in a local database.</li>
+    <li><b>How would you integrate health data?</b> Add Health Connect on Android and HealthKit on iOS behind a common adapter, with explicit permission flows and no silent collection.</li>
+    <li><b>What are the biggest weaknesses?</b> Simulated data, no persistence, heuristic metrics, and limited automated UI and performance testing.</li>
+    <li><b>What was verified?</b> Clean static analysis, a passing boot smoke test, and asset/requirement traceability. On-device acceptance is still recommended.</li>
+  </ul>
+
+</main>
+</section>
+
+</body>
+</html>
